@@ -13,11 +13,12 @@ def start_stopped_dev_servers():
     try:
         response = ec2.describe_instances(
             Filters=[
-                {"Name": "instance-state-name", "Values": ["stopped"]}
+                {"Name": "instance-state-name", "Values": ["stopped"]},
+                {"Name": "tag:Environment", "Values": ["Dev"]}
             ]
         )    
     except ClientError as error:
-        print(f"Error: {error}")
+        print(f"Error describing instances: {error}")
         return
     target_servers = []
 
@@ -26,7 +27,9 @@ def start_stopped_dev_servers():
     for reservation in response["Reservations"]:
         for instance in reservation["Instances"]:
             state = instance.get("State", {}).get("Name")
-            if state == "stopped":
+            tags = {tag["Key"]: tag["Value"] for tag in instance.get("Tags", [])}
+            env = tags.get("Environment", "Unknown Environment")
+            if state == "stopped" and env == "Dev":
                 target_servers.append(instance["InstanceId"])
     if not target_servers:
         print(f"{len(target_servers)} stopped server(s) found, nothing to start.")
