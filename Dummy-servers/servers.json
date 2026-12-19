@@ -1,0 +1,83 @@
+[
+    {
+        "InstanceId": "i-0a1b2c3d4e5foo1",
+        "State": "running",
+        "InstanceType": "t3.large",
+        "Tags": {
+            "Name": "payment-api-prod",
+            "Environment": "Prod"
+        }
+    },
+    {
+        "InstanceId": "i-0a1b2c3d4e5foo2",
+        "State": "stopped",
+        "InstanceType": "t3.small",
+        "Tags": {
+            "Name": "dev-test-server",
+            "Environment": "Dev"
+        }
+    },
+    {
+        "InstanceId": "i-0a1b2c3d4e5foo3",
+        "State": "running",
+        "InstanceType": "t3.micro",
+        "Tags": {
+            "Name": "test_server",
+            "Environment": "Dev"
+        }
+    },
+    {
+        "InstanceId": "i-0a1b2c3d4e5foo4",
+        "State": "running",
+        "InstanceType": "t3.micro",
+        "Tags": {
+            "Name": "dev-analysis-erver",
+            "Environment": "Dev"
+        }
+    }
+]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
